@@ -113,7 +113,7 @@
   .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
   .proj:hover{transform:translateY(-5px);border-color:var(--primary)}
   .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 70%,#000),color-mix(in srgb,var(--accent) 70%,#000));overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left}
   .thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
   .thumb .cat{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:20px;font-weight:600}
   .thumb .conf{position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;font-size:.72rem;padding:4px 9px;border-radius:20px;font-weight:600}
@@ -201,10 +201,10 @@ const SITE = {
   resume: "docs/Atul_Sah_Resume.pdf",       // apna resume PDF yahan daalo
   location: "Howrah, West Bengal, India",
   availability: "Open to remote work",
-  email: " atul.sah7@gmail.com",          // ✏️ badlo
-  phone: "+91 98041 58266",                 // ✏️ badlo
-  whatsapp: "919804158266",                 // ✏️ country code ke saath, bina + ke
-  linkedin: "https://www.linkedin.com/in/atul-k-sah/",  // ✏️ badlo 
+  email: "your.email@example.com",          // ✏️ badlo
+  phone: "+91 00000 00000",                 // ✏️ badlo
+  whatsapp: "910000000000",                 // ✏️ country code ke saath, bina + ke
+  linkedin: "https://www.linkedin.com/in/your-profile",  // ✏️ badlo
   github: "https://github.com/Atulsah",
 
   // Contact form: Google Apps Script web app URL yahan paste karo (README dekho).
@@ -279,19 +279,23 @@ const SITE = {
       result: "Every task has an owner, a due date and a status. (✏️ add impact)",
       cover: "", images: [], video: "", docs: [], demo: "", repo: "" },
 
-    { title: "Daily Production Summary Report", category: "MIS & Reports", confidential: true,
-      summary: "Daily production report for multiple plant lines with operator entry and manager view.",
-      tags: ["Google Sheets", "Apps Script", "Dashboards"], role: "Builder", duration: "2026",
-      problem: "Line-wise production figures came in from different people in different formats.",
-      solution: "One sheet with controlled data entry for operators and a clean summary view for managers.",
-      result: "(✏️ add impact)", cover: "", images: [], video: "", docs: [], demo: "", repo: "" },
+    { title: "Daily Production Summary Report", category: "MIS & Reports", featured: true, confidential: false,
+      summary: "Operators type each shift once; the sheet builds the day's output, efficiency and downtime for every line, plus month-to-date vs target. Prep time cut from hours to minutes.",
+      tags: ["Google Sheets", "Apps Script", "MIS", "Dashboards"], role: "Designer & Builder", duration: "2026",
+      problem: "Line-wise production, speed and downtime came in from different people in different formats, and the daily report was compiled by hand — taking hours every day.",
+      solution: "One data-entry sheet (one row per batch, per line, per shift) with dropdowns and role-based access. Pick a date and the Daily Report rebuilds itself: line-wise output vs standard speed, gap, efficiency with colour flags (≥90% green, 75–90% amber, <75% red), shift-time check, downtime reasons and a one-click A4 print. A Monthly Report shows target vs achieved, daily trends and top downtime reasons.",
+      result: "Because the report is fully automated, preparing it now takes minutes instead of hours — and managers see efficiency and downtime problems the same day.",
+      cover: "images/projects/daily-production.png", images: [], video: "", docs: [],
+      demo: "https://docs.google.com/spreadsheets/d/1-Z_07R20hAW29TT_kOmiqdtJADwLwYdFFvD3sqtGIYc/edit?usp=sharing", repo: "" },
 
-    { title: "Batch-wise Production Summary", category: "MIS & Reports", confidential: true,
-      summary: "Batch summary tool with an index of complete and incomplete batches.",
-      tags: ["Google Sheets", "Formulas"], role: "Builder", duration: "2026",
-      problem: "Tracking which batches were finished or pending meant scanning many sheets.",
-      solution: "Built a batch-wise summary with an index page that flags incomplete batches.",
-      result: "(✏️ add impact)", cover: "", images: [], video: "", docs: [], demo: "", repo: "" },
+    { title: "Batch Summary Report", category: "MIS & Reports", featured: true, confidential: false,
+      summary: "Follows one production batch from fibre issue to finished stock, checks every stage against the quality standard and shows what's pending. Prep time cut from hours to minutes.",
+      tags: ["Google Sheets", "Apps Script", "ERP Upload", "Quality Check"], role: "Designer & Builder", duration: "2026",
+      problem: "Checking a batch meant pulling ERP exports and manual entries together and comparing each stage with the standard by hand — hours of work per batch.",
+      solution: "Upload the ERP files (or type figures manually) and pick a batch. The report fills itself: fibre, card line, coating and other stages with actual vs expected, auto-flagged as Acceptable or Variation from a Masters sheet of routes, GSM standards and tolerances. An Index lists every batch as Complete / Incomplete with the pending stage.",
+      result: "Because the report is fully automated, preparing it now takes minutes instead of hours, and variations and pending work are visible immediately.",
+      cover: "images/projects/batch-summary.png", images: [], video: "", docs: [],
+      demo: "https://docs.google.com/spreadsheets/d/198vOGpzwkkTH4iadmxdVvJreST4yz0q1wSteUVKzUn8/edit?gid=560562485#gid=560562485", repo: "" },
 
     { title: "Chemical Consumption Log", category: "Automation", confidential: true,
       summary: "Daily chemical consumption workbook with validation standards and a one-click new-day sheet.",
@@ -471,7 +475,7 @@ const SITE = {
 
   // projects
   const projects = S.projects.map((p,i) => ({...p, _i:i}))
-    .sort((a,b) => (b.featured?1:0) - (a.featured?1:0) || a._i - b._i);
+    .sort((a,b) => (b.cover?1:0) - (a.cover?1:0) || (b.featured?1:0) - (a.featured?1:0) || a._i - b._i);
   const cats = ["All", ...new Set(projects.map(p => p.category))];
   let current = "All";
   const thumbHTML = p => p.cover
